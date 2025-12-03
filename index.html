@@ -5,85 +5,56 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>夏烟雨 · 生日快乐</title>
 <style>
-/* ====== 移动端重置 ====== */
+/* ---------- 通用重置 ---------- */
 *{margin:0;padding:0;box-sizing:border-box}
 body{overflow:hidden;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#000}
 
-/* ====== 横屏提示 ====== */
+/* ---------- 横屏提示 ---------- */
 @media (orientation: landscape){
   #tip{position:fixed;inset:0;background:#000;color:#fff;z-index:9999;display:flex;align-items:center;justify-content:center;font-size:5vmin}
-  #tip::after{content:"请竖屏浏览，效果更佳"}
 }
 @media (orientation: portrait){#tip{display:none}}
 
-/* ====== 主容器 ====== */
-.container{
-  width:100vw;height:100vh;
-  background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:5vmin;
-}
+/* ---------- 主容器 ---------- */
+.container{width:100vw;height:100vh;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5vmin}
 
-/* ====== 标题 ====== */
-.main-title{
-  color:#fff;font-size:clamp(2rem,10vmin,4rem);
-  text-align:center;margin-bottom:4vmin;
-  text-shadow:0 0 10px #fff,0 0 20px #fff;
-  animation:glow 2s infinite alternate;
-}
+/* ---------- 标题 ---------- */
+.main-title{color:#fff;font-size:clamp(2rem,10vmin,4rem);text-align:center;margin-bottom:4vmin;text-shadow:0 0 10px #fff,0 0 20px #fff}
 .name-highlight{background:linear-gradient(45deg,#ff6b6b,#ffd93d);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 
-@keyframes glow{
-  from{text-shadow:0 0 10px #fff}
-  to{text-shadow:0 0 20px #fff,0 0 30px #fff}
-}
-
-/* ====== 卡片 ====== */
-.card{
-  width:90vw;max-width:420px;
-  background:rgba(255,255,255,.95);
-  border-radius:6vmin;padding:6vmin;
-  text-align:center;
-  box-shadow:0 4vmin 8vmin rgba(0,0,0,.2);
-  transform:scale(0);animation:pop 1s .3s forwards;
-  will-change:transform;
-}
+/* ---------- 卡片 ---------- */
+.card{width:90vw;max-width:420px;background:rgba(255,255,255,.95);border-radius:6vmin;padding:6vmin;text-align:center;box-shadow:0 4vmin 8vmin rgba(0,0,0,.2);transform:scale(0);animation:pop 1s .3s forwards}
 @keyframes pop{to{transform:scale(1)}}
 
-/* ====== 蛋糕 ====== */
+/* ---------- 蛋糕 ---------- */
 .cake{font-size:clamp(3rem,15vmin,6rem);animation:bounce 1.5s infinite}
 @keyframes bounce{50%{transform:translateY(-2vmin)}}
 
-/* ====== 文字 ====== */
+/* ---------- 文字 ---------- */
 .blessing{font-size:clamp(1rem,4.5vmin,1.4rem);color:#333;margin:3vmin 0;line-height:1.8}
 .poem{font-size:clamp(.9rem,4vmin,1.2rem);color:#555;background:#f5f7fa;border-radius:2vmin;padding:3vmin;margin:3vmin 0}
 
-/* ====== 按钮 ====== */
-button{
-  width:60vw;max-width:280px;height:12vmin;max-height:50px;
-  background:linear-gradient(45deg,#667eea,#764ba2);
-  border:none;border-radius:6vmin;color:#fff;font-size:clamp(1rem,4.5vmin,1.3rem);
-  box-shadow:0 2vmin 4vmin rgba(102,126,234,.4);
-  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
-}
+/* ---------- 按钮 ---------- */
+button{width:60vw;max-width:280px;height:12vmin;max-height:50px;background:linear-gradient(45deg,#667eea,#764ba2);border:none;border-radius:6vmin;color:#fff;font-size:clamp(1rem,4.5vmin,1.3rem);box-shadow:0 2vmin 4vmin rgba(102,126,234,.4);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 
-/* ====== 精简烟花 ====== */
+/* ---------- 烟花 ---------- */
 .firework{position:fixed;width:3px;height:3px;border-radius:50%;animation:boom .8s forwards;pointer-events:none}
 @keyframes boom{to{transform:scale(15);opacity:0}}
 </style>
 </head>
 <body>
-<div id="tip"></div>
+<div id="tip">请竖屏浏览，效果更佳</div>
 
 <div class="container">
   <h1 class="main-title">生日快乐<br><span class="name-highlight">夏烟雨</span></h1>
   <div class="card">
     <div class="cake">🎂</div>
-    <div class="blessing" id="txt">
-      愿你的每一天都像夏雨后的彩虹，清新而绚烂。
-    </div>
+    <div class="blessing" id="txt"></div>
     <div class="poem">
-      夏雨轻抚青青草<br>烟霞晕染天边晓<br>雨过天晴花更艳<br>生辰吉时幸福绕
+      夏雨轻抚青青草<br />
+      烟霞晕染天边晓<br />
+      雨过天晴花更艳<br />
+      生辰吉时幸福绕
     </div>
     <button id="moreBtn">再收一条祝福 ✨</button>
   </div>
@@ -100,13 +71,16 @@ let idx=0;
 const txt=document.getElementById('txt');
 const btn=document.getElementById('moreBtn');
 
+// 初始注入（含换行）
+txt.innerHTML="愿你的每一天都像夏雨后的彩虹，清新而绚烂；<br />愿你的每一个梦想都像烟雨中的花朵，温柔而坚定地绽放。";
+
 btn.addEventListener('click',function(){
   idx=(idx+1)%blessings.length;
   txt.style.opacity=0;
-  setTimeout(()=>{txt.textContent=blessings[idx];txt.style.opacity=1},300);
+  setTimeout(()=>{txt.innerHTML=blessings[idx];txt.style.opacity=1},300);
   createFW();
 });
-btn.addEventListener('touchstart',e=>e.preventDefault());// 防止双击缩放
+btn.addEventListener('touchstart',e=>e.preventDefault());
 
 function createFW(){
   const colors=['#ff6b6b','#4ecdc4','#ffd93d'];
@@ -122,7 +96,6 @@ function createFW(){
     },i*150);
   }
 }
-// 偶尔自动放烟花
 setInterval(()=>Math.random()<.3&&createFW(),6000);
 </script>
 </body>
