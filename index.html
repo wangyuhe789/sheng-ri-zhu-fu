@@ -23,7 +23,7 @@ body{overflow:hidden;font-family:"PingFang SC","Microsoft YaHei",sans-serif;back
 .name-highlight{background:linear-gradient(45deg,#ff6b6b,#ffd93d);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 
 /* ---------- 卡片 ---------- */
-.card{width:90vw;max-width:420px;background:rgba(255,255,255,.95);border-radius:6vmin;padding:6vmin;text-align:center;box-shadow:0 4vmin 8vmin rgba(0,0,0,.2);transform:scale(0);animation:pop 1s .3s forwards}
+.card{width:90vw;max-width:420px;background:rgba(255,255,255,.95);border-radius:6vmin;padding:6vmin;text-align:center;box-shadow:0 4vmin 8vmin rgba(0,0,0,.2);transform:scale(0);animation:pop 1s .3s forwards;position:relative;overflow:hidden}
 @keyframes pop{to{transform:scale(1)}}
 
 /* ---------- 蛋糕 ---------- */
@@ -35,11 +35,11 @@ body{overflow:hidden;font-family:"PingFang SC","Microsoft YaHei",sans-serif;back
 .poem{font-size:clamp(.9rem,4vmin,1.2rem);color:#555;background:#f5f7fa;border-radius:2vmin;padding:3vmin;margin:3vmin 0}
 
 /* ---------- 按钮 ---------- */
-button{width:60vw;max-width:280px;height:12vmin;max-height:50px;background:linear-gradient(45deg,#667eea,#764ba2);border:none;border-radius:6vmin;color:#fff;font-size:clamp(1rem,4.5vmin,1.3rem);box-shadow:0 2vmin 4vmin rgba(102,126,234,.4);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.btn{display:inline-block;width:60vw;max-width:280px;height:12vmin;max-height:50px;line-height:12vmin;background:linear-gradient(45deg,#667eea,#764ba2);border-radius:6vmin;color:#fff;font-size:clamp(1rem,4.5vmin,1.3rem);text-decoration:none;box-shadow:0 2vmin 4vmin rgba(102,126,234,.4);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 
 /* ---------- 烟花 ---------- */
-.firework{position:fixed;width:3px;height:3px;border-radius:50%;animation:boom .8s forwards;pointer-events:none}
-@keyframes boom{to{transform:scale(15);opacity:0}}
+.firework{position:absolute;width:4px;height:4px;border-radius:50%;animation:boom .8s forwards;pointer-events:none}
+@keyframes boom{to{transform:scale(20);opacity:0}}
 </style>
 </head>
 <body>
@@ -47,7 +47,7 @@ button{width:60vw;max-width:280px;height:12vmin;max-height:50px;background:linea
 
 <div class="container">
   <h1 class="main-title">生日快乐<br><span class="name-highlight">夏烟雨</span></h1>
-  <div class="card">
+  <div class="card" id="card">
     <div class="cake">🎂</div>
     <div class="blessing" id="txt"></div>
     <div class="poem">
@@ -56,47 +56,54 @@ button{width:60vw;max-width:280px;height:12vmin;max-height:50px;background:linea
       雨过天晴花更艳<br />
       生辰吉时幸福绕
     </div>
-    <button id="moreBtn">再收一条祝福 ✨</button>
+    <a class="btn" id="moreBtn" href="javascript:void(0)">再收一条祝福 ✨</a>
   </div>
 </div>
 
 <script>
 const blessings=[
-  "愿你笑口常开，做自己的小太阳。",
-  "愿所有美好不期而遇，所有努力都有回报。",
   "愿你永远温柔有光，心中有爱，眼里有笑。",
+  "愿所有美好不期而遇，所有努力都有回报。",
+  "愿你笑口常开，做自己的小太阳。",
   "愿你的善良被世界温柔以待。"
 ];
 let idx=0;
 const txt=document.getElementById('txt');
 const btn=document.getElementById('moreBtn');
+const card=document.getElementById('card');
 
-// 初始注入（含换行）
+// 初始注入
 txt.innerHTML="愿你的每一天都像夏雨后的彩虹，清新而绚烂；<br />愿你的每一个梦想都像烟雨中的花朵，温柔而坚定地绽放。";
 
-btn.addEventListener('click',function(){
+function next(){
   idx=(idx+1)%blessings.length;
+  txt.style.transition='opacity .3s';
   txt.style.opacity=0;
-  setTimeout(()=>{txt.innerHTML=blessings[idx];txt.style.opacity=1},300);
-  createFW();
-});
-btn.addEventListener('touchstart',e=>e.preventDefault());
+  setTimeout(()=>{
+    txt.innerHTML=blessings[idx];
+    txt.style.opacity=1;
+    createFW();
+  },300);
+}
 
 function createFW(){
-  const colors=['#ff6b6b','#4ecdc4','#ffd93d'];
-  for(let i=0;i<4;i++){
+  const colors=['#ff6b6b','#4ecdc4','#ffd93d','#96ceb4'];
+  for(let i=0;i<6;i++){
     setTimeout(()=>{
       const f=document.createElement('div');
       f.className='firework';
-      f.style.left=Math.random()*100+'vw';
-      f.style.top=Math.random()*100+'vh';
-      f.style.backgroundColor=colors[i%3];
-      document.body.appendChild(f);
+      f.style.left=Math.random()*100+'%';
+      f.style.top=Math.random()*100+'%';
+      f.style.backgroundColor=colors[Math.floor(Math.random()*colors.length)];
+      card.appendChild(f);
       setTimeout(()=>f.remove(),800);
-    },i*150);
+    },i*100);
   }
 }
-setInterval(()=>Math.random()<.3&&createFW(),6000);
+
+// 同时绑定 click 和 touchstart，确保兼容
+btn.addEventListener('click',next);
+btn.addEventListener('touchstart',function(e){e.preventDefault();next();});
 </script>
 </body>
 </html>
